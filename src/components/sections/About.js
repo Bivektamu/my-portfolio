@@ -56,24 +56,24 @@ function bioLines() {
     <p key="0">
       <Kw>const</Kw> <Var>developer</Var> <Op>=</Op> <Brace>{"{"}</Brace>
     </p>,
-    <p key="1">
+    <p className={styles.indent1} key="1">
       <Prop>name</Prop>: <Str>{`"${PROFILE.name}",`}</Str>
     </p>,
-    <p key="2">
+    <p className={styles.indent1} key="2">
       <Prop>role</Prop>: <Str>{`"${PROFILE.role}",`}</Str>
     </p>,
-    <p key="3">
+    <p className={styles.indent1} key="3">
       <Prop>location</Prop>: <Str>{`"${PROFILE.location}",`}</Str>
     </p>,
-    <p key="4">
+    <p className={styles.indent1} key="4">
       <Prop>bio</Prop>: <Brace>[</Brace>
     </p>,
     ...bio.map((paragraph, i) => (
-      <p key={`b${i}`}>
-        <Str>{`    "${paragraph}",`}</Str>
+      <p className={styles.indent2} key={`b${i}`}>
+        <Str>{`"${paragraph}",`}</Str>
       </p>
     )),
-    <p key="5">
+    <p className={styles.indent1} key="5">
       <Brace>]</Brace>
     </p>,
     <p key="6">
@@ -91,19 +91,19 @@ function contactsLines() {
     <p key="0">
       <Kw>const</Kw> <Var>contacts</Var> <Op>=</Op> <Brace>{"{"}</Brace>
     </p>,
-    <p key="1">
+    <p className={styles.indent1} key="1">
       <Prop>email</Prop>: <Str>{`"${PROFILE.email}",`}</Str>
     </p>,
-    <p key="2">
+    <p className={styles.indent1} key="2">
       <Prop>phone</Prop>: <Str>{`"${PROFILE.phone}",`}</Str>
     </p>,
-    <p key="3">
+    <p className={styles.indent1} key="3">
       <Prop>location</Prop>: <Str>{`"${PROFILE.location}",`}</Str>
     </p>,
-    <p key="4">
+    <p className={styles.indent1} key="4">
       <Prop>github</Prop>: <Str>{`"${PROFILE.github}",`}</Str>
     </p>,
-    <p key="5">
+    <p className={styles.indent1} key="5">
       <Prop>linkedin</Prop>: <Str>{`"${PROFILE.linkedin}",`}</Str>
     </p>,
     <p key="6">
@@ -124,33 +124,33 @@ function experienceLines() {
   ];
   EXPERIENCE.forEach((job, i) => {
     lines.push(
-      <p key={`open${i}`}>
+      <p className={styles.indent1} key={`open${i}`}>
         <Brace>{"{"}</Brace>
       </p>,
-      <p key={`role${i}`}>
+      <p className={styles.indent2} key={`role${i}`}>
         <Prop>role</Prop>: <Str>{`"${job.role}",`}</Str>
       </p>,
-      <p key={`company${i}`}>
+      <p className={styles.indent2} key={`company${i}`}>
         <Prop>company</Prop>: <Str>{`"${job.company}",`}</Str>
       </p>,
-      <p key={`period${i}`}>
+      <p className={styles.indent2} key={`period${i}`}>
         <Prop>period</Prop>: <Str>{`"${job.period}",`}</Str>
       </p>,
-      <p key={`type${i}`}>
+      <p className={styles.indent2} key={`type${i}`}>
         <Prop>type</Prop>: <Str>{`"${job.type}",`}</Str>
       </p>,
-      <p key={`hl${i}`}>
+      <p className={styles.indent2} key={`hl${i}`}>
         <Prop>highlights</Prop>: <Brace>[</Brace>
       </p>,
       ...job.highlights.map((highlight, j) => (
-        <p key={`line${i}${j}`}>
-          <Str>{`    "${highlight}",`}</Str>
+        <p className={styles.indent3} key={`line${i}${j}`}>
+          <Str>{`"${highlight}",`}</Str>
         </p>
       )),
-      <p key={`hlclose${i}`}>
+      <p className={styles.indent2} key={`hlclose${i}`}>
         <Brace>]</Brace>
       </p>,
-      <p key={`close${i}`}>
+      <p className={styles.indent1} key={`close${i}`}>
         <Brace>{"}"}</Brace>
         <Op>,</Op>
       </p>
@@ -174,8 +174,8 @@ function interestsLines() {
       <Kw>const</Kw> <Var>interests</Var> <Op>=</Op> <Brace>[</Brace>
     </p>,
     ...INTERESTS.map((interest, i) => (
-      <p key={`i${i}`}>
-        <Str>{`  "${interest}",`}</Str>
+      <p className={styles.indent1} key={`i${i}`}>
+        <Str>{`"${interest}",`}</Str>
       </p>
     )),
     <p key="1">

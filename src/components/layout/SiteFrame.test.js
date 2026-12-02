@@ -11,6 +11,11 @@ describe("SiteFrame", () => {
     expect(screen.getByText("bivek_gurung")).toBeInTheDocument();
   });
 
+  it("links the brand to the homepage", () => {
+    render(React.createElement(SiteFrame, null, React.createElement("div", null, "content")));
+    expect(screen.getByText("bivek_gurung").closest("a")).toHaveAttribute("href", "/");
+  });
+
   it("renders all four nav tabs", () => {
     render(React.createElement(SiteFrame, null, React.createElement("div", null, "content")));
     expect(screen.getByText("_hello")).toBeInTheDocument();

@@ -222,6 +222,13 @@
     grid-template-columns: 1fr;
     padding: 16px;
   }
+
+  /* Full width cards make the fixed 160px band too wide; hold a 3:2
+     ratio instead so the height stays two thirds of the card width. */
+  .cardImage {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
 }
 
 @media (max-width: 480px) {

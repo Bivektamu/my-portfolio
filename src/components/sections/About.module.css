@@ -171,6 +171,19 @@
   color: var(--color-text-secondary);
 }
 
+/* Code indentation steps (2 spaces each, measured in monospace ch units) */
+.indent1 {
+  padding-left: 2ch;
+}
+
+.indent2 {
+  padding-left: 4ch;
+}
+
+.indent3 {
+  padding-left: 6ch;
+}
+
 .keyword {
   color: var(--color-accent-purple);
 }

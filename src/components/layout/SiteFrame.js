@@ -26,7 +26,9 @@ export default function SiteFrame({ children }) {
     <div className={styles.page}>
       <div className={styles.window}>
         <nav className={styles.navbar} aria-label="Primary">
-          <span className={styles.brand}>bivek_gurung</span>
+          <Link href="/" className={styles.brand} aria-label="bivek_gurung, home">
+            bivek_gurung
+          </Link>
           <Link href="/" className={tabClass("/", pathname)}>
             _hello
           </Link>
