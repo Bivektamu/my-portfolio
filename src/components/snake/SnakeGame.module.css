@@ -69,6 +69,11 @@
 
 .canvas {
   display: block;
+  /* Scale the 256x432 backing store to the board, which shrinks on mobile.
+     Without this the canvas keeps its intrinsic size and overflow: hidden
+     clips the right columns and bottom rows of the playfield. */
+  width: 100%;
+  height: auto;
 }
 
 /* ── Start game button ── */

@@ -15,9 +15,12 @@ export default function GoogleAnalytics() {
   const pathname = usePathname();
 
   // Send one page view for the landing route and one for every client side
-  // navigation. gtag.js is loaded after first paint, so queue through the
-  // dataLayer shim until the real gtag exists (blocked scripts degrade to no
-  // tracking, never to errors).
+  // navigation. The boot script sets send_page_view: false, so a later
+  // gtag('config') would not emit anything: Google's documented SPA pattern
+  // is an explicit page_view event, which also cannot double count. gtag.js
+  // is loaded after first paint, so queue through the dataLayer shim until
+  // the real gtag exists (blocked scripts degrade to no tracking, never to
+  // errors).
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return;
 
@@ -28,7 +31,7 @@ export default function GoogleAnalytics() {
       };
     }
 
-    window.gtag("config", measurementId(), {
+    window.gtag("event", "page_view", {
       page_path: pathname + window.location.search,
     });
   }, [pathname]);

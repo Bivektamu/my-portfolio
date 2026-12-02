@@ -83,15 +83,15 @@ describe("GoogleAnalytics", () => {
 
   // ── AC-3 + AC-4 + AC-7: page views ──
   describe("Page views", () => {
-    it("sends exactly one page view for the landing route", () => {
+    it("sends exactly one explicit page_view event for the landing route", () => {
       const { gtagSpy } = renderInProduction();
       expect(gtagSpy).toHaveBeenCalledTimes(1);
-      expect(gtagSpy).toHaveBeenCalledWith("config", FALLBACK_ID, {
+      expect(gtagSpy).toHaveBeenCalledWith("event", "page_view", {
         page_path: "/",
       });
     });
 
-    it("sends a page view on every client side navigation", () => {
+    it("sends a page_view event on every client side navigation", () => {
       const { gtagSpy, rerender } = renderInProduction();
       expect(gtagSpy).toHaveBeenCalledTimes(1);
 
@@ -99,7 +99,7 @@ describe("GoogleAnalytics", () => {
       act(() => rerender(React.createElement(GoogleAnalytics)));
 
       expect(gtagSpy).toHaveBeenCalledTimes(2);
-      expect(gtagSpy).toHaveBeenLastCalledWith("config", FALLBACK_ID, {
+      expect(gtagSpy).toHaveBeenLastCalledWith("event", "page_view", {
         page_path: "/about",
       });
 
@@ -107,7 +107,7 @@ describe("GoogleAnalytics", () => {
       act(() => rerender(React.createElement(GoogleAnalytics)));
 
       expect(gtagSpy).toHaveBeenCalledTimes(3);
-      expect(gtagSpy).toHaveBeenLastCalledWith("config", FALLBACK_ID, {
+      expect(gtagSpy).toHaveBeenLastCalledWith("event", "page_view", {
         page_path: "/projects",
       });
     });
@@ -115,7 +115,7 @@ describe("GoogleAnalytics", () => {
     it("includes the query string in the page path", () => {
       window.history.replaceState(null, "", "/?utm_source=test");
       const { gtagSpy } = renderInProduction();
-      expect(gtagSpy).toHaveBeenLastCalledWith("config", FALLBACK_ID, {
+      expect(gtagSpy).toHaveBeenLastCalledWith("event", "page_view", {
         page_path: "/?utm_source=test",
       });
       window.history.replaceState(null, "", "/");
@@ -128,7 +128,7 @@ describe("GoogleAnalytics", () => {
       const { gtagSpy } = renderInProduction({
         NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-TEST123",
       });
-      expect(gtagSpy).toHaveBeenCalledWith("config", "G-TEST123", {
+      expect(gtagSpy).toHaveBeenCalledWith("event", "page_view", {
         page_path: "/",
       });
       expect(scriptMock.mock.calls[0][0].src).toBe(gtagUrl("G-TEST123"));
